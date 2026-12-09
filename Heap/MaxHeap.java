@@ -81,7 +81,9 @@ public class MaxHeap extends Heap {
         
         heap[0] = heap[size - 1];
         decreaseHeapSize();
-        heapify(0);
+        if (size >= 1) {
+            heapify(0); 
+        }
 
         return max;
     }

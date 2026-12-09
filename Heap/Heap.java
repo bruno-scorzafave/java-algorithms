@@ -5,6 +5,15 @@ public abstract class Heap {
     public int[] heap;
 
     public Heap(int maxSize, int[] arr) {
+        if (arr == null) {
+            throw new IllegalArgumentException("Backing array cannot be null");
+        }
+        if (maxSize < 0 || maxSize > arr.length) {
+            throw new IllegalArgumentException(
+                "maxSize must be between 0 and " + arr.length + ", got: " + maxSize
+            );
+        }
+
         this.size = maxSize;
         this.heap = arr;
 

@@ -2,7 +2,8 @@ package test;
 
 import java.util.Arrays;
 
-import org.junit.jupiter.api.Assertions;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.Test;
 
 import Heap.MaxHeap;
@@ -18,7 +19,7 @@ public class HeapTests {
 
         int[] expectedArray = { 16, 14, 10, 8, 7, 9, 3, 2, 4, 1 };
 
-        Assertions.assertEquals(Arrays.toString(expectedArray), Arrays.toString(maxHeap.heap));
+        assertEquals(Arrays.toString(expectedArray), Arrays.toString(maxHeap.heap));
     }
 
     @Test
@@ -27,7 +28,7 @@ public class HeapTests {
 
         int[] expectedArray = { 1, 2, 3, 4, 7, 9, 10, 14, 8, 16 };
 
-        Assertions.assertEquals(Arrays.toString(expectedArray), Arrays.toString(minHeap.heap));
+        assertEquals(Arrays.toString(expectedArray), Arrays.toString(minHeap.heap));
     }
 
     @Test
@@ -39,7 +40,7 @@ public class HeapTests {
 
         int[] expectedArray = { 1, 2, 3, 4, 7, 8, 9, 10, 14, 16 };
 
-        Assertions.assertEquals(Arrays.toString(expectedArray), Arrays.toString(maxHeap.heap));
+        assertEquals(Arrays.toString(expectedArray), Arrays.toString(maxHeap.heap));
     }
 
     @Test
@@ -51,7 +52,7 @@ public class HeapTests {
 
         int[] expectedArray = { 16, 14, 10, 9, 8, 7, 4, 3, 2, 1 };
 
-        Assertions.assertEquals(Arrays.toString(expectedArray), Arrays.toString(minHeap.heap));
+        assertEquals(Arrays.toString(expectedArray), Arrays.toString(minHeap.heap));
     }
 
     @Test
@@ -62,7 +63,7 @@ public class HeapTests {
         int[] expectedArray = { 14, 8, 10, 4, 7, 9, 3, 2, 1 };
 
 
-        Assertions.assertEquals(Arrays.toString(expectedArray), Arrays.toString(maxHeap.heap));
+        assertEquals(Arrays.toString(expectedArray), Arrays.toString(maxHeap.heap));
     }
 
     @Test
@@ -72,7 +73,7 @@ public class HeapTests {
 
         int[] expectedArray = { 2, 4, 3, 8, 7, 9, 10, 14, 16 };
 
-        Assertions.assertEquals(Arrays.toString(expectedArray), Arrays.toString(minHeap.heap));
+        assertEquals(Arrays.toString(expectedArray), Arrays.toString(minHeap.heap));
     }
 
     @Test
@@ -80,7 +81,7 @@ public class HeapTests {
         MaxHeap maxHeap = new MaxHeap(10, arr);
         int maximumValue = maxHeap.maxHeapMaximum();
 
-        Assertions.assertEquals(16, maximumValue);
+        assertEquals(16, maximumValue);
     }
 
     @Test
@@ -88,7 +89,7 @@ public class HeapTests {
         MinHeap minHeap = new MinHeap(10, arr);
         int minimumValue = minHeap.minHeapMinimum();
 
-        Assertions.assertEquals(1, minimumValue);
+        assertEquals(1, minimumValue);
     }
 
     @Test
@@ -98,7 +99,7 @@ public class HeapTests {
 
         int[] expectedArray = { 16, 15, 10, 8, 14, 9, 3, 2, 4, 1, 7 };
 
-        Assertions.assertEquals(Arrays.toString(expectedArray), Arrays.toString(maxHeap.heap));
+        assertEquals(Arrays.toString(expectedArray), Arrays.toString(maxHeap.heap));
     }
 
     @Test
@@ -108,7 +109,40 @@ public class HeapTests {
 
         int[] expectedArray = { 1, 2, 3, 4, 6, 9, 10, 14, 8, 16, 7 };
 
-        Assertions.assertEquals(Arrays.toString(expectedArray), Arrays.toString(minHeap.heap));
+        assertEquals(Arrays.toString(expectedArray), Arrays.toString(minHeap.heap));
     }
 
+    @Test
+    void shouldThrowWhenMaxHeapSizeIsNegative() {
+        int[] data = {10, 5, 3};
+
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> new MaxHeap(-1, data)
+        );
+    }
+
+    @Test
+    void shouldThrowWhenMinHeapSizeIsNegative() {
+        int[] data = {10, 5, 3};
+
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> new MinHeap(-1, data)
+        );
+    }
+
+    @Test
+    void shouldThrowOnMaxHeapMaximumWhenEmpty() {
+        MaxHeap emptyHeap = new MaxHeap(0, new int[0]);
+
+        assertThrows(IllegalStateException.class, emptyHeap::maxHeapMaximum);
+    }
+
+    @Test
+    void shouldThrowOnMinHeapMinimumWhenEmpty() {
+        MinHeap emptyHeap = new MinHeap(0, new int[0]);
+
+        assertThrows(IllegalStateException.class, emptyHeap::minHeapMinimum);
+    }
 }
