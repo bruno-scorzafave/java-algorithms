@@ -10,12 +10,6 @@ public abstract class Heap {
 
         buildHeap();
     }
-
-    public void swap(int firstNode, int secondNode) {
-        int tmp = heap[firstNode];
-        heap[firstNode] = heap[secondNode];
-        heap[secondNode] = tmp;
-    }
     
     public int rightChild(int i) {
         return (2*i) + 2;
