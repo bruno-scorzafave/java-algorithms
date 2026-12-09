@@ -1,5 +1,7 @@
 package Heap;
 
+import Utils.Utils;
+
 public class MinHeap extends Heap {
     public MinHeap(int maxSize, int[] arr) {
         super(maxSize, arr);
@@ -20,7 +22,7 @@ public class MinHeap extends Heap {
         }
 
         if (smallest != index) {
-            swap(index, smallest);
+            Utils.swap(heap, index, smallest);
             heapify(smallest);
         }
     }
@@ -37,7 +39,7 @@ public class MinHeap extends Heap {
         int parentIndex = parent(index); // Get the parent index
         while (index > 0 && heap[index] < heap[parentIndex]) {
             // Swap the current node with its parent
-            swap(index, parentIndex);
+            Utils.swap(heap, index, parentIndex);
             // Move up to the parent
             index = parentIndex;
             parentIndex = parent(index);
