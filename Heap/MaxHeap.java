@@ -1,5 +1,7 @@
 package Heap;
 
+import Utils.Utils;
+
 public class MaxHeap extends Heap {
     public MaxHeap(int maxSize, int[] arr) {
         super(maxSize, arr);
@@ -20,8 +22,31 @@ public class MaxHeap extends Heap {
         }
 
         if (largest != index) {
-            swap(index, largest);
+            Utils.swap(heap, index, largest);
             heapify(largest);
+        }
+    }
+
+    public void loopHeapify(int index) {
+        int largest = index;
+
+        for (int i = index; i < this.size; i = largest) {
+            int left = leftChild(index);
+            int right = rightChild(index);
+
+            if (left < size && heap[left] > heap[largest]) {
+                largest = left;
+            }
+
+            if (right < size && heap[right] > heap[largest]) {
+                largest = right;
+            }
+
+            if (largest == index) {
+                break;
+            }
+
+            Utils.swap(heap, index, largest);
         }
     }
 
@@ -37,7 +62,7 @@ public class MaxHeap extends Heap {
         int parentIndex = parent(index); // Get the parent index
         while (index > 0 && heap[index] > heap[parentIndex]) {
             // Swap the current node with its parent
-            swap(index, parentIndex);
+            Utils.swap(heap, index, parentIndex);
             // Move up to the parent
             index = parentIndex;
             parentIndex = parent(index);
