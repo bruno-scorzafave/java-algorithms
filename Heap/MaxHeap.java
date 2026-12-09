@@ -70,6 +70,9 @@ public class MaxHeap extends Heap {
     }
 
     public int maxHeapMaximum() {
+        if (size < 1) {
+            throw new IllegalStateException("Heap underflow: heap size is " + size);
+        }
         return heap[0];
     }
 

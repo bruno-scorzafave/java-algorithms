@@ -31,6 +31,11 @@ public abstract class Heap {
 
     public void decreaseHeapSize() {
         size--;
+        
+        if (size < 0) {
+            throw new IllegalStateException("Heap underflow: heap size is " + size);
+        }
+
         int[] newArray = new int[size];
 
         for (int i = 0; i < size; i++) {

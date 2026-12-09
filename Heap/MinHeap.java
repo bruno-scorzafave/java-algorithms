@@ -47,6 +47,10 @@ public class MinHeap extends Heap {
     }
 
     public int minHeapMinimum() {
+        if (size < 1) {
+            throw new IllegalStateException("Heap underflow: heap size is " + size);
+        }
+        
         return heap[0];
     }
 
