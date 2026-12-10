@@ -69,6 +69,27 @@ public class MaxHeap extends Heap {
         }
     }
 
+    public void heapifyDown(int index) {
+        int left = leftChild(index);
+        int right = rightChild(index);
+        int largest = index;
+        
+        while ((left < size && right < size) && (heap[left] > heap[index] || heap[right] > heap[index])) {
+            if (heap[left] > heap[largest]) {
+                largest = left;
+            }
+            if (heap[right] > heap[largest]) {
+                largest = right;
+            }
+            
+            Utils.swap(heap, index, largest);
+
+            index = largest;
+            left = leftChild(index);
+            right = rightChild(index);
+        }
+    }
+
     public int maxHeapMaximum() {
         if (size < 1) {
             throw new IllegalStateException("Heap underflow: heap size is " + size);

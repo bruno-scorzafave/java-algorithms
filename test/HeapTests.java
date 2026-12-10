@@ -131,4 +131,16 @@ public class HeapTests {
 
         assertThrows(IllegalStateException.class, emptyHeap::minHeapMinimum);
     }
+
+    @Test
+    void maxHeapHeapifyDown() {
+        maxHeap.heap[1] = 3;
+
+        maxHeap.heapifyDown(1);
+
+        int[] expectedArray = { 16, 8, 10, 4, 7, 9, 3, 2, 3, 1 };
+
+        assertArrayEquals(expectedArray, maxHeap.heap);
+
+    }
 }
