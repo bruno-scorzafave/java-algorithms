@@ -46,6 +46,19 @@ public class MinHeap extends Heap {
         }
     }
 
+    @Override
+    public void heapifyDown(int index, int key) {
+        if (index < 0 || index >= size) {
+            throw new IndexOutOfBoundsException("Index out of heap bounds");
+        }
+        if (key < heap[index]) {
+            throw new IllegalArgumentException("New key is smaller than current key");
+        }
+
+        heap[index] = key;
+        heapify(index);
+    }
+
     public int minHeapMinimum() {
         if (size < 1) {
             throw new IllegalStateException("Heap underflow: heap size is " + size);
