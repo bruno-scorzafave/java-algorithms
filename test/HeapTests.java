@@ -134,13 +134,49 @@ public class HeapTests {
 
     @Test
     void maxHeapHeapifyDown() {
-        maxHeap.heap[1] = 3;
-
-        maxHeap.heapifyDown(1);
+        maxHeap.heapifyDown(1, 3);
 
         int[] expectedArray = { 16, 8, 10, 4, 7, 9, 3, 2, 3, 1 };
 
         assertArrayEquals(expectedArray, maxHeap.heap);
 
+    }
+
+    @Test
+    void shouldThrowOnMaxHeapHeapifyDownWhenOutOfBounds() {
+        assertThrows(IndexOutOfBoundsException.class,
+            () -> maxHeap.heapifyDown(10, 2)
+        );
+    }
+
+    @Test
+    void shouldThrowOnMaxHeapHeapifyDownWhenKeyIsLargerThanCurrentKey() {
+        assertThrows(IllegalArgumentException.class,
+            () -> maxHeap.heapifyDown(5, 16)
+        );
+    }
+
+    @Test
+    void minHeapHeapifyDown() {
+        minHeap.heapifyDown(1, 15);
+
+        int[] expectedArray = { 1, 4, 3, 8, 7, 9, 10, 14, 15, 16 };
+
+        assertArrayEquals(expectedArray, minHeap.heap);
+
+    }
+
+    @Test
+    void shouldThrowOnMinHeapHeapifyDownWhenOutOfBounds() {
+        assertThrows(IndexOutOfBoundsException.class,
+            () -> minHeap.heapifyDown(10, 15)
+        );
+    }
+
+    @Test
+    void shouldThrowOnMinHeapHeapifyDownWhenKeyIsSmallerThanCurrentKey() {
+        assertThrows(IllegalArgumentException.class,
+            () -> minHeap.heapifyDown(5, 2)
+        );
     }
 }
