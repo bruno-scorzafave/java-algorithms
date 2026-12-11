@@ -69,25 +69,17 @@ public class MaxHeap extends Heap {
         }
     }
 
-    public void heapifyDown(int index) {
-        int left = leftChild(index);
-        int right = rightChild(index);
-        int largest = index;
-        
-        while ((left < size && right < size) && (heap[left] > heap[index] || heap[right] > heap[index])) {
-            if (heap[left] > heap[largest]) {
-                largest = left;
-            }
-            if (heap[right] > heap[largest]) {
-                largest = right;
-            }
-            
-            Utils.swap(heap, index, largest);
-
-            index = largest;
-            left = leftChild(index);
-            right = rightChild(index);
+    @Override
+    public void heapifyDown(int index, int key) {
+        if (index < 0 || index >= size) {
+            throw new IndexOutOfBoundsException("Index out of heap bounds");
         }
+        if (key > heap[index]) {
+            throw new IllegalArgumentException("New key is larger than current key");
+        }
+
+        heap[index] = key;
+        heapify(index);
     }
 
     public int maxHeapMaximum() {
