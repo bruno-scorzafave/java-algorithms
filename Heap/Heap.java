@@ -65,11 +65,11 @@ public abstract class Heap {
         heap = newArray;
     }
 
-    public abstract void heapifyUp(int index);
+    public abstract void heapifyUp(int index, int key);
 
     public abstract void heapifyDown(int index, int key);
 
     public abstract void heapify(int index);
 
-    public abstract void insert(int value);
+    public abstract void insert(int key);
 }

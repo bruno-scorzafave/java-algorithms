@@ -28,22 +28,23 @@ public class MinHeap extends Heap {
     }
 
     @Override
-    public void insert(int value) {
+    public void insert(int key) {
         increaseHeapSize();
-        heap[size - 1] = value;
-        heapifyUp(size - 1);
+        heap[size - 1] = Integer.MAX_VALUE;
+        heapifyUp(size - 1, key);
     }
 
     @Override
-    public void heapifyUp(int index) {
-        int parentIndex = parent(index); // Get the parent index
-        while (index > 0 && heap[index] < heap[parentIndex]) {
-            // Swap the current node with its parent
-            Utils.swap(heap, index, parentIndex);
-            // Move up to the parent
+    public void heapifyUp(int index, int key) {
+        int parentIndex = parent(index);
+        
+        while (index > 0 && heap[parentIndex] > key) {
+            heap[index] = heap[parentIndex];
             index = parentIndex;
             parentIndex = parent(index);
         }
+
+        heap[index] = key;
     }
 
     @Override
