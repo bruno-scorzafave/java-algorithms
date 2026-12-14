@@ -1,7 +1,5 @@
 package Heap;
 
-import Utils.Utils;
-
 public class MaxHeap extends Heap {
     public MaxHeap(int maxSize, int[] arr) {
         super(maxSize, arr);
@@ -22,7 +20,7 @@ public class MaxHeap extends Heap {
         }
 
         if (largest != index) {
-            Utils.swap(heap, index, largest);
+            swap(index, largest);
             heapify(largest);
         }
     }
@@ -46,28 +44,55 @@ public class MaxHeap extends Heap {
                 break;
             }
 
-            Utils.swap(heap, index, largest);
+            swap(index, largest);
         }
     }
 
     @Override
     public void insert(int key) {
-        increaseHeapSize();
         heap[size - 1] = Integer.MIN_VALUE;
+        insert(key, -1);
         heapifyUp(size - 1, key);
     }
 
     @Override
+    public void insert(int key, int list) {
+        if (size == heap.length) {
+            throw new IllegalStateException("Heap overflow");
+        }
+        if (list != -1 && lists == null) {
+            lists = new int[heap.length];
+        }
+
+        increaseHeapSize();
+        heapifyUp(size - 1, key, list);
+    }
+
+    @Override
     public void heapifyUp(int index, int key) {
+        heapifyUp(index, key, -1);
+    }
+
+    public void heapifyUp(int index, int key, int list) {
+        if (list != -1 && lists == null) {
+            lists = new int[heap.length];
+        }
+
         int parentIndex = parent(index);
 
-        while (index > 0 && heap[parentIndex] < key) {
+        while (index > 0 && heap[parentIndex] > key) {
             heap[index] = heap[parentIndex];
+            if (lists != null) {
+                lists[index] = lists[parentIndex];
+            }
             index = parentIndex;
             parentIndex = parent(index);
         }
 
         heap[index] = key;
+        if (lists != null) {
+            lists[index] = list;
+        }
     }
 
     @Override

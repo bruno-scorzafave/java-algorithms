@@ -1,8 +1,11 @@
 package Heap;
 
+import Utils.Utils;
+
 public abstract class Heap {
     public int size;
     public int[] heap;
+    public int[] lists;
 
     public Heap(int maxSize, int[] arr) {
         if (arr == null) {
@@ -45,24 +48,42 @@ public abstract class Heap {
             throw new IllegalStateException("Heap underflow: heap size is " + size);
         }
 
-        int[] newArray = new int[size];
+        int[] newHeap = new int[size];
 
         for (int i = 0; i < size; i++) {
-            newArray[i] = heap[i];
+            newHeap[i] = heap[i];
         }
 
-        heap = newArray;
+        heap = newHeap;
     }
 
     public void increaseHeapSize() {
         size++;
         int[] newArray = new int[size];
+        int[] newLists = null;
+
+        if (lists != null) {
+            newLists = new int[size];
+        }
 
         for (int i = 0; i < size - 1; i++) {
             newArray[i] = heap[i];
+            if (lists != null) {
+                newLists[i] = lists[i];
+            }
         }
 
         heap = newArray;
+        if (lists != null) {
+            lists = newLists;
+        }
+    }
+
+    public void swap(int index1, int index2) {
+        Utils.swap(heap, index1, index2);
+        if (lists != null) {
+            Utils.swap(lists, index1, index2);
+        }
     }
 
     public abstract void heapifyUp(int index, int key);
@@ -72,4 +93,6 @@ public abstract class Heap {
     public abstract void heapify(int index);
 
     public abstract void insert(int key);
+
+    public abstract void insert(int key, int list);
 }
