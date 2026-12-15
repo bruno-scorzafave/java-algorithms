@@ -18,7 +18,7 @@ public abstract class Heap {
         }
 
         this.size = maxSize;
-        this.heap = arr;
+        this.heap = arr.clone();
 
         buildHeap();
     }
@@ -93,6 +93,4 @@ public abstract class Heap {
     public abstract void heapify(int index);
 
     public abstract void insert(int key);
-
-    public abstract void insert(int key, int list);
 }
