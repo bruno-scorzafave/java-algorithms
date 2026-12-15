@@ -116,6 +116,19 @@ public class HeapTests {
     }
 
     @Test
+    void merge2SortedLists() {
+        int[][] lists = new int[2][4];
+        lists[0] = new int[]{1, 3, 5, 7};
+        lists[1] = new int[]{2, 4, 6, 8};
+
+        int[] sortedList = HeapSort.mergeKSortedLists(lists);
+
+        int[] expectedArray = {1, 2, 3, 4, 5, 6, 7, 8};
+
+        assertArrayEquals(expectedArray, sortedList);
+    }
+
+    @Test
     void shouldThrowWhenMaxHeapSizeIsNegative() {
         int[] data = {10, 5, 3};
 
