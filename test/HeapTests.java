@@ -11,8 +11,8 @@ import HeapSort.HeapSort;
 
 public class HeapTests {
     public int[] arr = { 4, 1, 3, 2, 16, 9, 10, 14, 8, 7 };
-    MaxHeap maxHeap = new MaxHeap(10, arr.clone());
-    MinHeap minHeap = new MinHeap(10, arr.clone());
+    MaxHeap maxHeap = new MaxHeap(10, arr);
+    MinHeap minHeap = new MinHeap(10, arr);
 
     @Test
     public void maxHeap() {
@@ -48,7 +48,7 @@ public class HeapTests {
 
     @Test
     public void maxHeapExtractMax() {
-        maxHeap.maxHeapExtractMax();
+        maxHeap.extractMax();
 
         int[] expectedArray = { 14, 8, 10, 4, 7, 9, 3, 2, 1 };
 
@@ -57,7 +57,7 @@ public class HeapTests {
 
     @Test
     public void minHeapExtractMinimum() {
-        minHeap.minHeapExtractMinimum();
+        minHeap.extractMinimum();
 
         int[] expectedArray = { 2, 4, 3, 8, 7, 9, 10, 14, 16 };
 
@@ -97,6 +97,25 @@ public class HeapTests {
     }
 
     @Test
+    void maxHeapHeapifyDown() {
+        maxHeap.heapifyDown(1, 3);
+
+        int[] expectedArray = { 16, 8, 10, 4, 7, 9, 3, 2, 3, 1 };
+
+        assertArrayEquals(expectedArray, maxHeap.heap);
+
+    }
+
+    @Test
+    void minHeapHeapifyDown() {
+        minHeap.heapifyDown(1, 15);
+
+        int[] expectedArray = { 1, 4, 3, 8, 7, 9, 10, 14, 15, 16 };
+
+        assertArrayEquals(expectedArray, minHeap.heap);
+    }
+
+    @Test
     void shouldThrowWhenMaxHeapSizeIsNegative() {
         int[] data = {10, 5, 3};
 
@@ -131,16 +150,6 @@ public class HeapTests {
     }
 
     @Test
-    void maxHeapHeapifyDown() {
-        maxHeap.heapifyDown(1, 3);
-
-        int[] expectedArray = { 16, 8, 10, 4, 7, 9, 3, 2, 3, 1 };
-
-        assertArrayEquals(expectedArray, maxHeap.heap);
-
-    }
-
-    @Test
     void shouldThrowOnMaxHeapHeapifyDownWhenOutOfBounds() {
         assertThrows(IndexOutOfBoundsException.class,
             () -> maxHeap.heapifyDown(10, 2)
@@ -152,16 +161,6 @@ public class HeapTests {
         assertThrows(IllegalArgumentException.class,
             () -> maxHeap.heapifyDown(5, 16)
         );
-    }
-
-    @Test
-    void minHeapHeapifyDown() {
-        minHeap.heapifyDown(1, 15);
-
-        int[] expectedArray = { 1, 4, 3, 8, 7, 9, 10, 14, 15, 16 };
-
-        assertArrayEquals(expectedArray, minHeap.heap);
-
     }
 
     @Test
