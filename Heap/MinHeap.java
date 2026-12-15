@@ -68,7 +68,7 @@ public class MinHeap extends Heap {
         return heap[0];
     }
 
-    public int minHeapExtractMinimum() {
+    public int extractMinimum() {
         int min = minHeapMinimum();
         
         heap[0] = heap[size - 1];
