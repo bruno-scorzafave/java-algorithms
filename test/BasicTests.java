@@ -9,6 +9,7 @@ import InsertionSort.InsertionSort;
 import Matrix.SquareMatrixAddition;
 import Matrix.SquareMatrixMultiply;
 import Matrix.StrassenAlgorithm;
+import Matrix.YoungTableau;
 import QuickSort.QuickSort;
 import Search.LinearSearch.LinearSearch;
 
@@ -88,6 +89,41 @@ public class BasicTests {
         int[][] expectedMatrix = { { 36, 49 }, { 23, 35 } };
 
         Assertions.assertEquals(Arrays.deepToString(expectedMatrix), Arrays.deepToString(resultMatrix));
+    }
+
+    @Test
+    void createYoungTableau() {
+        int[] array = { 9, 16, 3, 2, 4, 8, 5, 14, 12 };
+
+        int[][] youngTableau = YoungTableau.create(4, 4, array);
+
+        int[][] expectedYoungTableau = {
+            {2, 3, 4, 5},
+            {8, 9, 12, 14},
+            {16, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE},
+            {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE}
+        };
+
+        Assertions.assertArrayEquals(expectedYoungTableau, youngTableau);
+    }
+
+    @Test
+    void extractMinFromYoungTableau() {
+        int[] array = { 9, 16, 3, 2, 4, 8, 5, 14, 12 };
+
+        int[][] youngTableau = YoungTableau.create(4, 4, array);
+
+        int min = YoungTableau.extractMin(youngTableau);
+
+        int[][] expectedYoungTableau = {
+            {3, 4, 5, 14},
+            {8, 9, 12, Integer.MAX_VALUE},
+            {16, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE},
+            {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE}
+        };
+
+        Assertions.assertEquals(min, 2);
+        Assertions.assertArrayEquals(expectedYoungTableau, youngTableau);
     }
 
     @Test
