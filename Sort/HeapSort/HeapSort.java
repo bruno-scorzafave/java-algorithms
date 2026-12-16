@@ -25,26 +25,27 @@ public class HeapSort {
 
         for (int i = 0; i < k; i++) {
             if (lists[i].length > 0) {
-                maxHeap.insert(lists[i][0], i);
-                idx[i] = 1;
+                int lastIndex = lists[i].length - 1;
+                maxHeap.insert(lists[i][lastIndex], i);
+                idx[i] = lastIndex - 1;
             }
         }
 
         int[] result = new int[total];
-        int r = 0;
+        int r = total - 1;
 
         while (maxHeap.size > 0) {
             int[] entry = maxHeap.extractMaxEntry();
             int key = entry[0];
             int listIdx = entry[1];
             
-            result[r++] = key;
+            result[r--] = key;
 
-            if (idx[listIdx] < lists[listIdx].length) {
-                maxHeap.insert(lists[listIdx][idx[listIdx]++], listIdx);
+            if (idx[listIdx] >= 0) {
+                maxHeap.insert(lists[listIdx][idx[listIdx]--], listIdx);
             }
         }
+        
         return result;
-
     }
 }
