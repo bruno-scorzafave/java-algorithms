@@ -24,8 +24,8 @@ public class YoungTableau {
     }
 
     public static void tableaufy(int[][] tableau, int row, int column) {
-        int right = row < tableau.length - 1 ? tableau[row + 1][column] : Integer.MAX_VALUE;
-        int under = column < tableau[0].length ? tableau[row][column + 1] : Integer.MAX_VALUE;
+        int right = column < tableau[0].length - 1  ? tableau[row][column + 1] : Integer.MAX_VALUE;
+        int under = row < tableau.length - 1 ? tableau[row + 1][column] : Integer.MAX_VALUE;
         int smallest = tableau[row][column];
 
         boolean isRightTheSmallest = false;
@@ -41,15 +41,17 @@ public class YoungTableau {
 
         if (smallest != tableau[row][column]) {
             if (isRightTheSmallest) {
-                tableaufy(tableau, row++, column);
+                matrixSwap(tableau, row, column, row, column + 1);
+                tableaufy(tableau, row, column + 1);
             } else {
-                tableaufy(tableau, row, column++);
+                matrixSwap(tableau, row, column, row + 1, column);
+                tableaufy(tableau, row + 1, column);
             }
         }
 
     }
 
-    public void matrixSwap(int[][] matrix, int row1, int column1, int row2, int column2) {
+    public static void matrixSwap(int[][] matrix, int row1, int column1, int row2, int column2) {
         int temp = matrix[row1][column1];
         matrix[row1][column1] = matrix[row2][column2];
         matrix[row2][column2] = temp;
