@@ -24,29 +24,20 @@ public class YoungTableau {
     }
 
     public static void tableaufy(int[][] tableau, int row, int column) {
-        int right = column < tableau[0].length - 1  ? tableau[row][column + 1] : Integer.MAX_VALUE;
-        int under = row < tableau.length - 1 ? tableau[row + 1][column] : Integer.MAX_VALUE;
-        int smallest = tableau[row][column];
+        int smallest_row = row;
+        int smallest_column = column;
 
-        boolean isRightTheSmallest = false;
-
-        if (smallest > right) {
-            smallest = right;
-            isRightTheSmallest = true;
+        if (column < tableau[0].length - 1 && tableau[row][column + 1] < tableau[smallest_row][smallest_column]) {
+            smallest_column++;
         }
-        if (smallest > under && right > under) {
-            smallest = under;
-            isRightTheSmallest = false;
+        if (row  < tableau.length - 1 && tableau[row + 1][column] < tableau[smallest_row][smallest_column]) {
+            smallest_row++;
+            smallest_column = column;
         }
 
-        if (smallest != tableau[row][column]) {
-            if (isRightTheSmallest) {
-                matrixSwap(tableau, row, column, row, column + 1);
-                tableaufy(tableau, row, column + 1);
-            } else {
-                matrixSwap(tableau, row, column, row + 1, column);
-                tableaufy(tableau, row + 1, column);
-            }
+        if (smallest_row != row || smallest_column != column) {
+            matrixSwap(tableau, row, column, smallest_row, smallest_column);
+            tableaufy(tableau, smallest_row, smallest_column);
         }
 
     }
