@@ -24,6 +24,26 @@ public class BasicTests {
     }
 
     @Test
+    public void quickSort() {
+        int[] arr = new int[] { 1, 4, 2, 7 };
+        QuickSort.quickSort(arr, 0, arr.length - 1);
+
+        int[] expectedArray = new int[] { 1, 2, 4, 7 };
+
+        Assertions.assertEquals(Arrays.toString(expectedArray), Arrays.toString(arr));
+    }
+
+    @Test
+    public void decreasingQuickSort() {
+        int[] arr = new int[] { 1, 4, 2, 7 };
+        QuickSort.decreasingQuickSort(arr, 0, arr.length - 1);
+
+        int[] expectedArray = new int[] { 7, 4, 2, 1 };
+
+        Assertions.assertArrayEquals(expectedArray, arr);;
+    }
+
+    @Test
     public void recursiveLinearSearch() {
         int[] arr = new int[] { 1, 4, 2, 7 };
         int numberToFind = 7;
@@ -161,15 +181,5 @@ public class BasicTests {
         Assertions.assertThrows(IllegalStateException.class,
             () -> YoungTableau.insert(youngTableau, 7)
         );
-    }
-
-    @Test
-    public void quickSort() {
-        int[] arr = new int[] { 1, 4, 2, 7 };
-        QuickSort.quickSort(arr, 0, arr.length - 1);
-
-        int[] expectedArray = new int[] { 1, 2, 4, 7 };
-
-        Assertions.assertEquals(Arrays.toString(expectedArray), Arrays.toString(arr));
     }
 }
