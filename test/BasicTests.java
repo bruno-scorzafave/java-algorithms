@@ -127,6 +127,43 @@ public class BasicTests {
     }
 
     @Test
+    void insertIntoYoungTableau() {
+        int[] array = { 9, 16, 3, 2, 4, 8, 5, 14, 12 };
+
+        int[][] youngTableau = YoungTableau.create(4, 4, array);
+        YoungTableau.insert(youngTableau, 7);
+
+        int[][] expectedYoungTableau = {
+            {2, 3, 4, 5},
+            {7, 9, 12, 14},
+            {8, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE},
+            {16, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE}
+        };
+
+        Assertions.assertArrayEquals(expectedYoungTableau, youngTableau);
+    }
+
+    @Test
+    void isStoredInYoungTableau() {
+        int[] array = { 9, 16, 3, 2, 4, 8, 5, 14, 12 };
+
+        int[][] youngTableau = YoungTableau.create(4, 4, array);
+        
+        Assertions.assertEquals(false, YoungTableau.isStored(youngTableau, 17));
+    }
+
+    @Test
+    void shouldThrowInInsertIfYoungTableauIsFull() {
+        int[] array = { 9, 16, 3, 2, 4, 8, 5, 14, 12, 19, 31, 7, 22, 27, 18, 33 };
+
+        int[][] youngTableau = YoungTableau.create(4, 4, array);
+
+        Assertions.assertThrows(IllegalStateException.class,
+            () -> YoungTableau.insert(youngTableau, 7)
+        );
+    }
+
+    @Test
     public void quickSort() {
         int[] arr = new int[] { 1, 4, 2, 7 };
         QuickSort.quickSort(arr, 0, arr.length - 1);
