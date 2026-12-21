@@ -1,9 +1,9 @@
 package test;
 
-import org.junit.jupiter.api.Assertions;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import org.junit.jupiter.api.Test;
-
-import java.util.Arrays;
 
 import InsertionSort.InsertionSort;
 import Matrix.SquareMatrixAddition;
@@ -20,7 +20,7 @@ public class BasicTests {
         InsertionSort.insertionSort(arr);
         int[] expectedResult = new int [] { 1, 2, 3 };
 
-        Assertions.assertEquals(Arrays.toString(expectedResult), Arrays.toString(arr));
+        assertArrayEquals(expectedResult, arr);
     }
 
     @Test
@@ -30,7 +30,7 @@ public class BasicTests {
 
         int[] expectedArray = new int[] { 1, 2, 4, 7 };
 
-        Assertions.assertEquals(Arrays.toString(expectedArray), Arrays.toString(arr));
+        assertArrayEquals(expectedArray, arr);
     }
     
     @Test
@@ -40,7 +40,7 @@ public class BasicTests {
 
         int[] expectedArray = new int[] { 1, 2, 4, 7, 9, 12, 16, 25};
 
-        Assertions.assertArrayEquals(expectedArray, arr);
+        assertArrayEquals(expectedArray, arr);
     }
 
     @Test
@@ -50,7 +50,7 @@ public class BasicTests {
 
         int[] expectedArray = new int[] { 7, 4, 2, 1 };
 
-        Assertions.assertArrayEquals(expectedArray, arr);;
+        assertArrayEquals(expectedArray, arr);;
     }
 
     @Test
@@ -58,7 +58,7 @@ public class BasicTests {
         int[] arr = new int[] { 1, 4, 2, 7 };
         int numberToFind = 7;
 
-        Assertions.assertEquals(3, LinearSearch.recursiveLinearSearch(arr, 0, arr.length, numberToFind));
+        assertEquals(3, LinearSearch.recursiveLinearSearch(arr, 0, arr.length, numberToFind));
     }
 
     @Test
@@ -70,7 +70,7 @@ public class BasicTests {
 
         int[][] expectedMatrix = { { 36, 49 }, { 23, 35 } };
 
-        Assertions.assertEquals(Arrays.deepToString(expectedMatrix), Arrays.deepToString(SquareMatrixMultiply.squareMatrixMultiply(matrix1, matrix2, matrixOfZeros, 2)));
+        assertArrayEquals(expectedMatrix, SquareMatrixMultiply.squareMatrixMultiply(matrix1, matrix2, matrixOfZeros, 2));
     }
 
     @Test
@@ -81,8 +81,7 @@ public class BasicTests {
 
 
         int[][] expectedMatrix = { { 36, 49 }, { 23, 35 } };
-
-        Assertions.assertEquals(Arrays.deepToString(expectedMatrix), Arrays.deepToString(SquareMatrixMultiply.squareMatrixMultiplyRecursive(matrix1, matrix2, matrixOfZeros, 2)));
+        assertArrayEquals(expectedMatrix, SquareMatrixMultiply.squareMatrixMultiplyRecursive(matrix1, matrix2, matrixOfZeros, 2));
     }
 
     @Test
@@ -92,7 +91,7 @@ public class BasicTests {
 
         int[][] expectedMatrix = { { 39, 73, 31}, { 29, 83, 48}, { 67, 132, 95} };
 
-        Assertions.assertEquals(Arrays.deepToString(expectedMatrix), Arrays.deepToString(SquareMatrixMultiply.squareMatrixMultiplyRecursiveGeneralized(matrix1, matrix2, 3)));
+        assertArrayEquals(expectedMatrix, SquareMatrixMultiply.squareMatrixMultiplyRecursiveGeneralized(matrix1, matrix2, 3));
     }
 
     @Test
@@ -105,7 +104,7 @@ public class BasicTests {
 
         int[][] expectedMatrix = { { 2, 9 }, { 9, 12 } };
 
-        Assertions.assertEquals(Arrays.deepToString(expectedMatrix), Arrays.deepToString(resultMatrix));
+        assertArrayEquals(expectedMatrix, resultMatrix);
     }
 
     @Test
@@ -118,7 +117,7 @@ public class BasicTests {
 
         int[][] expectedMatrix = { { 36, 49 }, { 23, 35 } };
 
-        Assertions.assertEquals(Arrays.deepToString(expectedMatrix), Arrays.deepToString(resultMatrix));
+        assertArrayEquals(expectedMatrix, resultMatrix);
     }
 
     @Test
@@ -134,7 +133,7 @@ public class BasicTests {
             {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE}
         };
 
-        Assertions.assertArrayEquals(expectedYoungTableau, youngTableau);
+        assertArrayEquals(expectedYoungTableau, youngTableau);
     }
 
     @Test
@@ -152,8 +151,8 @@ public class BasicTests {
             {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE}
         };
 
-        Assertions.assertEquals(min, 2);
-        Assertions.assertArrayEquals(expectedYoungTableau, youngTableau);
+        assertEquals(min, 2);
+        assertArrayEquals(expectedYoungTableau, youngTableau);
     }
 
     @Test
@@ -170,7 +169,7 @@ public class BasicTests {
             {16, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE}
         };
 
-        Assertions.assertArrayEquals(expectedYoungTableau, youngTableau);
+        assertArrayEquals(expectedYoungTableau, youngTableau);
     }
 
     @Test
@@ -179,7 +178,7 @@ public class BasicTests {
 
         int[][] youngTableau = YoungTableau.create(4, 4, array);
         
-        Assertions.assertEquals(false, YoungTableau.isStored(youngTableau, 17));
+        assertEquals(false, YoungTableau.isStored(youngTableau, 17));
     }
 
     @Test
@@ -188,7 +187,7 @@ public class BasicTests {
 
         int[][] youngTableau = YoungTableau.create(4, 4, array);
 
-        Assertions.assertThrows(IllegalStateException.class,
+        assertThrows(IllegalStateException.class,
             () -> YoungTableau.insert(youngTableau, 7)
         );
     }
