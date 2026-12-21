@@ -32,6 +32,16 @@ public class BasicTests {
 
         Assertions.assertEquals(Arrays.toString(expectedArray), Arrays.toString(arr));
     }
+    
+    @Test
+    public void randomizedQuickSort() {
+        int[] arr = new int[] { 25, 4, 16, 7, 12, 1, 9, 2 };
+        QuickSort.randomizedQuickSort(arr, 0, arr.length - 1);
+
+        int[] expectedArray = new int[] { 1, 2, 4, 7, 9, 12, 16, 25};
+
+        Assertions.assertArrayEquals(expectedArray, arr);
+    }
 
     @Test
     public void decreasingQuickSort() {
