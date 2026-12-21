@@ -2,8 +2,6 @@ package QuickSort;
 
 import java.util.concurrent.ThreadLocalRandom;
 
-import org.junit.jupiter.params.shadow.de.siegmar.fastcsv.util.Util;
-
 import Utils.Utils;
 
 public class QuickSort {
