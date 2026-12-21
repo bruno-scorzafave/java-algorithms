@@ -1,5 +1,9 @@
 package QuickSort;
 
+import java.util.concurrent.ThreadLocalRandom;
+
+import org.junit.jupiter.params.shadow.de.siegmar.fastcsv.util.Util;
+
 import Utils.Utils;
 
 public class QuickSort {
@@ -53,5 +57,20 @@ public class QuickSort {
         Utils.swap(arr, newPivot, end);
         
         return newPivot;
+    }
+
+    public static void randomizedQuickSort(int[] arr, int start, int end) {
+        if (start > end) {
+            return;
+        }
+        int dividingPoint = randomizedPartition(arr, start, end);
+        randomizedQuickSort(arr, start, dividingPoint - 1);
+        randomizedQuickSort(arr, dividingPoint + 1, end);
+    }
+
+    public static int randomizedPartition(int[] arr, int start, int end) {
+        int i = ThreadLocalRandom.current().nextInt(start, end + 1);
+        Utils.swap(arr, end, i);
+        return partition(arr, start, end);
     }
 }
