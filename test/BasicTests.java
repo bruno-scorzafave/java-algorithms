@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import org.junit.jupiter.api.Test;
 
+import BubbleSort.BubbleSort;
 import InsertionSort.InsertionSort;
 import Matrix.SquareMatrixAddition;
 import Matrix.SquareMatrixMultiply;
@@ -18,6 +19,15 @@ public class BasicTests {
     public void insertionSort() {
         int[] arr = new int[] {3, 2, 1};
         InsertionSort.insertionSort(arr);
+        int[] expectedResult = new int [] { 1, 2, 3 };
+
+        assertArrayEquals(expectedResult, arr);
+    }
+
+    @Test
+    public void bubbleSort() {
+        int[] arr = new int[] {3, 2, 1};
+        BubbleSort.bubbleSort(arr);
         int[] expectedResult = new int [] { 1, 2, 3 };
 
         assertArrayEquals(expectedResult, arr);
