@@ -71,4 +71,32 @@ public class QuickSort {
         Utils.swap(arr, end, i);
         return partition(arr, start, end);
     }
+
+    public static void hoareQuickSort(int[] arr, int start, int end) {
+        if (start > end) {
+            return;
+        }
+        int dividingPoint = hoarePartition(arr, start, end);
+        hoareQuickSort(arr, start, dividingPoint - 1);
+        hoareQuickSort(arr, dividingPoint + 1, end);
+    }
+
+    public static int hoarePartition(int[] arr, int start, int end) {
+        int x = arr[start];
+
+        while (true) {
+            while (arr[end] > x) {
+                end--;
+            }
+            while (arr[start] < x) {
+                start++;
+            }
+
+            if (start < end) {
+                Utils.swap(arr, start, end);
+            } else {
+                return end;
+            }
+        }
+    }
 }
