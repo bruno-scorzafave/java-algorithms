@@ -54,6 +54,16 @@ public class BasicTests {
     }
 
     @Test
+    public void hoareQuickSort() {
+        int[] arr = new int[] { 25, 4, 16, 7, 12, 1, 9, 2 };
+        QuickSort.hoareQuickSort(arr, 0, arr.length - 1);
+
+        int[] expectedArray = new int[] { 1, 2, 4, 7, 9, 12, 16, 25};
+
+        assertArrayEquals(expectedArray, arr);
+    }
+
+    @Test
     public void decreasingQuickSort() {
         int[] arr = new int[] { 1, 4, 2, 7 };
         QuickSort.decreasingQuickSort(arr, 0, arr.length - 1);
