@@ -83,19 +83,21 @@ public class QuickSort {
 
     public static int hoarePartition(int[] arr, int start, int end) {
         int x = arr[start];
+        int i = start - 1;
+        int j = end + 1;
 
         while (true) {
-            while (arr[end] > x) {
-                end--;
-            }
-            while (arr[start] < x) {
-                start++;
-            }
+            do {
+                j--;
+            } while (arr[j] > x);
+            do {
+                i++;
+            } while (arr[i] < x);
 
-            if (start < end) {
-                Utils.swap(arr, start, end);
+            if (i < j) {
+                Utils.swap(arr, i, j);
             } else {
-                return end;
+                return j;
             }
         }
     }
